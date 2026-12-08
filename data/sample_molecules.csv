@@ -1,0 +1,5 @@
+name,smiles
+Ethanol,CCO
+Acetic acid,CC(=O)O
+Benzene,c1ccccc1
+Invalid example,NOT_A_SMILES
