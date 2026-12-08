@@ -31,34 +31,23 @@
 
 ## Screenshots
 
-Screenshots make the project easier to evaluate on GitHub. Capture the running app in a browser and save the images in `docs/screenshots/`. Use these filenames so the README image links work:
+The screenshots below show the app running with ethanol (`CCO`), a comparison of ethanol and propanol, and a batch upload with valid and invalid SMILES examples.
 
-| Screenshot file | What to capture | README location |
-| --- | --- | --- |
-| `docs/screenshots/single-molecule-analysis.png` | Analyze tab with a valid example such as ethanol (`CCO`), showing its 2D structure and result sections. | Main application screenshot below |
-| `docs/screenshots/similarity.png` | Similarity tab with both SMILES inputs and the Tanimoto score visible. | Similarity screenshot below |
-| `docs/screenshots/batch-csv.png` | Batch CSV tab after uploading a CSV, showing results and the download button. | Batch screenshot below |
-| `docs/screenshots/invalid-smiles.png` | Analyze tab with an invalid SMILES and the validation message visible. | Optional: add below the other screenshots |
+### Single-molecule analysis
 
-After saving the images at those paths, replace the matching HTML comments below with the corresponding Markdown image. For example, replace `<!-- Add: docs/screenshots/single-molecule-analysis.png -->` with:
+![MoleculeScope analyzing ethanol and displaying its 2D structure](docs/screenshots/analyze-ethanol.png)
 
-```markdown
-![MoleculeScope analyzing ethanol](docs/screenshots/single-molecule-analysis.png)
-```
+### Descriptors and screening result
 
-<!-- Add: docs/screenshots/single-molecule-analysis.png -->
+![Molecular descriptors, detected alcohol group, and Lipinski screening result for ethanol](docs/screenshots/descriptors-and-screening.png)
 
-<!-- Add: docs/screenshots/similarity.png -->
+### Molecular similarity
 
-<!-- Add: docs/screenshots/batch-csv.png -->
+![Morgan fingerprint Tanimoto comparison between ethanol and propanol](docs/screenshots/similarity-comparison.png)
 
-### Taking useful screenshots
+### Batch CSV results
 
-1. Start the app with `streamlit run app.py` and open the local address printed in the terminal.
-2. Use a clean browser window at a readable desktop size; close unrelated tabs and hide personal information.
-3. Capture each tab with the important results in view. Resize the page or browser so the screenshot does not cut off the molecule depiction, score, or table.
-4. Save PNG files using the exact paths in the table. Create the `docs/screenshots/` folders if they do not exist.
-5. Add the images to Git, commit, and push. Then replace the HTML comments above with the image Markdown.
+![Batch CSV analysis showing molecular results and an invalid SMILES row](docs/screenshots/batch-csv-results.png)
 
 ## Features
 
@@ -160,7 +149,7 @@ Streamlit prints a local URL in the terminal (commonly `http://localhost:8501`).
 3. Open **Similarity** and enter two valid SMILES strings to compare their Morgan fingerprints.
 4. Open **Batch CSV**, upload a CSV with a `smiles` column, inspect valid and invalid rows, and use the download button to export the results.
 
-The sample file at `data/sample_molecules.csv` contains a `smiles` column and can be used to try the batch workflow. It includes an intentionally invalid example so the error-row handling can be seen.
+The `data/sample_molecules.csv` file is a short example input. For a broader walkthrough, upload `data/test_molecules.csv`, which includes examples with alcohol, carboxylic acid, amine, carbonyl, aromatic, and larger hydrocarbon structures, plus one intentionally invalid SMILES to show row-level error handling.
 
 ## Batch CSV format
 
@@ -222,13 +211,14 @@ MoleculeScope/
 │   ├── rules.py                  Lipinski Rule of Five screen
 │   └── similarity.py             Morgan fingerprint similarity
 ├── data/
-│   └── sample_molecules.csv      Example batch input
+│   ├── sample_molecules.csv      Small example batch input
+│   └── test_molecules.csv        Varied molecules and invalid-input example
+├── docs/
+│   └── screenshots/              README screenshots of the running app
 ├── tests/                        Automated tests for core functions
 ├── requirements.txt              Python dependencies
 └── README.md                     Project documentation
 ```
-
-Add screenshots under `docs/screenshots/` as described in [Screenshots](#screenshots). That folder is intentionally optional until you add the actual image files.
 
 ## Limitations
 
