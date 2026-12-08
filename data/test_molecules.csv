@@ -1,0 +1,9 @@
+name,smiles
+Ethanol,CCO
+Acetic acid,CC(=O)O
+Methylamine,CN
+Acetone,CC(=O)C
+Benzene,c1ccccc1
+Caffeine,Cn1c(=O)c2c(ncn2C)n(C)c1=O
+Long-chain alkane,CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+Invalid example,NOT_A_SMILES
